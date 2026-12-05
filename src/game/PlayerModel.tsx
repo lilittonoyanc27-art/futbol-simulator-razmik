@@ -68,6 +68,7 @@ export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
   const armL = useRef<THREE.Group>(null);
   const armR = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
+  const mouth = useRef<THREE.Mesh>(null);
   const ring = useRef<THREE.Mesh>(null);
   const label = useRef<THREE.Sprite>(null);
   const phase = useRef(Math.random() * 6);
@@ -141,6 +142,7 @@ export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
       aRz = -2.7 - Math.sin(ph * 2) * 0.2;
       aL = aR = 0;
     }
+    if (mouth.current) mouth.current.scale.set(1, s.talking ? 1 + Math.abs(Math.sin(performance.now() / 75)) * 5 : 1, 1);
     if (s.talking) {
       aR = -0.9 + Math.sin(performance.now() / 160) * 0.35;
       aRz = -0.4;
@@ -230,7 +232,7 @@ export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
           <mesh geometry={geo.hair} material={mats.hair} position-y={0.02} rotation-x={-0.25} />
           <mesh geometry={geo.eye} material={eyeMat} position={[-0.055, 0.02, 0.145]} />
           <mesh geometry={geo.eye} material={eyeMat} position={[0.055, 0.02, 0.145]} />
-          <mesh geometry={geo.mouth} material={mouthMat} position={[0, -0.065, 0.148]} rotation-x={-0.35} />
+          <mesh ref={mouth} geometry={geo.mouth} material={mouthMat} position={[0, -0.065, 0.148]} rotation-x={-0.35} />
         </group>
       </group>
     </group>

@@ -24,7 +24,7 @@ export const MISSIONS: Mission[] = [
         type: 'training',
         title: p('Sigue las órdenes', 'Հետևի՛ր հրահանգներին'),
         tasks: [
-          { say: p('¡Raz, corre hacia el balón!', 'Ռազմի՛կ, վազի՛ր դեպի գնդակը։'), steps: [{ k: 'touch' }] },
+          { say: p('¡Raz, corre hacia el balón!', 'Ռա՛զ, վազի՛ր դեպի գնդակը։'), steps: [{ k: 'touch' }] },
           { say: p('¡Corre más rápido!', 'Վազի՛ր ավելի արագ։'), steps: [{ k: 'sprint', secs: 1.5 }] },
           { say: p('¡Salta!', 'Ցատկի՛ր։'), steps: [{ k: 'jump' }] },
           { say: p('¡Pasa el balón a Lucas!', 'Փոխանցի՛ր գնդակը Լուկասին։'), steps: [{ k: 'pass', to: 9 }] },

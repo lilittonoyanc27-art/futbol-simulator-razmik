@@ -3,12 +3,14 @@ import { UI, Phrase } from '../i18n/ui';
 import { Cefr, useGame } from '../store';
 import { levelFromXP, titleFor, xpForLevel } from '../data/progression';
 import { HeroCanvas } from './StartScreen';
+import { V } from '../i18n/voiceUi';
 
-export type ScreenName = 'training' | 'match' | 'conversations' | 'missions' | 'minigames' | 'learn' | 'progress';
+export type ScreenName = 'training' | 'match' | 'conversations' | 'missions' | 'minigames' | 'learn' | 'progress' | 'habla';
 
 const ITEMS: { id: ScreenName; icon: string; label: Phrase; desc: Phrase; color: string }[] = [
   { id: 'training', icon: '🏃', label: UI.training, desc: UI.trainingDesc, color: 'green' },
   { id: 'match', icon: '⚽', label: UI.match, desc: UI.matchDesc, color: 'orange' },
+  { id: 'habla', icon: '🎙️', label: V.hablaTitle, desc: V.hablaDesc, color: 'orange' },
   { id: 'conversations', icon: '💬', label: UI.conversations, desc: UI.conversationsDesc, color: 'blue' },
   { id: 'missions', icon: '🗺️', label: UI.missions, desc: UI.missionsDesc, color: 'orange' },
   { id: 'minigames', icon: '🎲', label: UI.minigames, desc: UI.minigamesDesc, color: 'green' },

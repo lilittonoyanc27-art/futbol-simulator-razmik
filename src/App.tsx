@@ -16,6 +16,8 @@ import { Mission } from './data/missions';
 import { SCENES, Scene } from './data/conversations';
 import { GameId } from './data/minigames';
 import { usePop } from './components/Es';
+import { HablaHub, HablaSession, Mode, PlayScene } from './screens/Habla';
+import { ErrorsScreen, Recordings, TeacherScreen } from './screens/VoiceTools';
 
 type Route =
   | { s: 'start' }
@@ -33,7 +35,12 @@ type Route =
   | { s: 'minigames' }
   | { s: 'minigame'; id: GameId }
   | { s: 'learn' }
-  | { s: 'progress' };
+  | { s: 'progress' }
+  | { s: 'habla' }
+  | { s: 'hablaSession'; scene: PlayScene; mode: Mode; count?: number; back: 'habla' | 'teacher' }
+  | { s: 'recordings'; teacher?: boolean }
+  | { s: 'errors' }
+  | { s: 'teacher' };
 
 function TopBar({ inGame }: { inGame: boolean }) {
   const g = useGame();
@@ -71,6 +78,7 @@ export default function App() {
     else if (s === 'minigames') setR({ s: 'minigames' });
     else if (s === 'learn') setR({ s: 'learn' });
     else if (s === 'progress') setR({ s: 'progress' });
+    else if (s === 'habla') setR({ s: 'habla' });
   };
 
   const stageDone = (m: Mission, i: number, ok: boolean) => {
@@ -175,6 +183,21 @@ export default function App() {
       break;
     case 'progress':
       body = <Progress onBack={menu} />;
+      break;
+    case 'habla':
+      body = <HablaHub onBack={menu} onStart={(scene, mode) => setR({ s: 'hablaSession', scene, mode, back: 'habla' })} go={(s) => setR({ s })} />;
+      break;
+    case 'hablaSession':
+      body = <HablaSession key={r.scene.id + r.mode} scene={r.scene} mode={r.mode} level={g.cefr} examCount={r.count} onExit={() => setR({ s: r.back })} />;
+      break;
+    case 'recordings':
+      body = <Recordings teacher={r.teacher} onBack={() => setR({ s: r.teacher ? 'teacher' : 'habla' })} />;
+      break;
+    case 'errors':
+      body = <ErrorsScreen onBack={() => setR({ s: 'habla' })} />;
+      break;
+    case 'teacher':
+      body = <TeacherScreen onBack={() => setR({ s: 'habla' })} onReview={() => setR({ s: 'recordings', teacher: true })} onStart={(scene, mode, count) => setR({ s: 'hablaSession', scene, mode, count, back: 'teacher' })} />;
       break;
   }
   const inGame = ['training', 'match', 'setpieces', 'stage'].includes(r.s);
