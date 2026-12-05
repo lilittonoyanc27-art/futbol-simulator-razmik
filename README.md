@@ -1,4 +1,4 @@
-# FÚTBOL HABLA — RAZMIK #7
+# FÚTBOL HABLA — RAZ #7
 
 Juego de fútbol 3D en el navegador para aprender español (interfaz en español, traducción al armenio al tocar).
 

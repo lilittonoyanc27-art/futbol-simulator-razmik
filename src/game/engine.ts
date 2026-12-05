@@ -20,7 +20,7 @@ export function initPhysics() {
   return rapierReady;
 }
 
-export type Team = 0 | 1; // 0 = Razmik FC (ataca hacia +X), 1 = rivales
+export type Team = 0 | 1; // 0 = Raz FC (ataca hacia +X), 1 = rivales
 export type Role = 'GK' | 'DEF' | 'MID' | 'FWD';
 export type V3 = { x: number; y: number; z: number };
 
@@ -240,7 +240,7 @@ export class Engine {
     if (m === 'match') {
       this.addPlayer(0, 'GK', 1, 'Hugo', -HALF_L + 1.5, 0);
       this.addPlayer(0, 'DEF', 4, 'Diego', -15, 2);
-      this.human = this.addPlayer(0, 'MID', 7, 'Razmik', -5, 0, true);
+      this.human = this.addPlayer(0, 'MID', 7, 'Raz', -5, 0, true);
       this.addPlayer(0, 'MID', 10, 'Mateo', -6, -9);
       this.addPlayer(0, 'FWD', 9, 'Lucas', -3, 9);
       this.addPlayer(1, 'GK', 1, 'Portero', HALF_L - 1.5, 0);
@@ -249,7 +249,7 @@ export class Engine {
       this.addPlayer(1, 'MID', 8, 'Rival 8', 6, 0);
       this.addPlayer(1, 'FWD', 11, 'Rival 11', 3, 4);
     } else if (m === 'training') {
-      this.human = this.addPlayer(0, 'MID', 7, 'Razmik', -6, 0, true);
+      this.human = this.addPlayer(0, 'MID', 7, 'Raz', -6, 0, true);
       const mates: [number, string, number, number][] = [
         [9, 'Lucas', 8, 9],
         [10, 'Mateo', 2, -10],
@@ -268,7 +268,7 @@ export class Engine {
       this.awayPassive = true;
     } else {
       this.awayPassive = true;
-      this.human = this.addPlayer(0, 'FWD', 7, 'Razmik', HALF_L - PENALTY_DIST - 1.5, 0, true);
+      this.human = this.addPlayer(0, 'FWD', 7, 'Raz', HALF_L - PENALTY_DIST - 1.5, 0, true);
       this.addPlayer(1, 'GK', 1, 'Portero', HALF_L - 0.4, 0);
       if (m === 'freekicks') for (let i = 0; i < 3; i++) this.addPlayer(1, 'DEF', 2 + i * 2, 'Barrera', HALF_L - 4, HALF_W - 1 - i);
     }
@@ -1037,7 +1037,7 @@ export class Engine {
         let open = 1e9;
         for (const o of opps) open = Math.min(open, dist2(o.pos.x, o.pos.z, t.pos.x, t.pos.z));
         let score = (t.pos.x - p.pos.x) * dir * 0.4 + Math.min(open, 8) * 1.2 - d * 0.1;
-        if (t.human) score += 6; // ¡los compañeros buscan a Razmik!
+        if (t.human) score += 6; // ¡los compañeros buscan a Raz!
         if (score > bestScore) {
           bestScore = score;
           best = t;

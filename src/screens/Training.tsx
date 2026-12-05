@@ -86,7 +86,7 @@ export function Training({ cefr, onExit, onComplete, tasks: customTasks }: Props
     const t = tasks[i];
     if (eng.current) {
       eng.current.aiEnabled = true;
-      // si el balón está lejos, lo acercamos a Razmik
+      // si el balón está lejos, lo acercamos a Raz
       const e = eng.current;
       const b = e.ball();
       if (Math.hypot(b.x - e.human.pos.x, b.z - e.human.pos.z) > 12 && e.owner?.team !== 0) e.placeBall(e.human.pos.x + 1.5, e.human.pos.z);

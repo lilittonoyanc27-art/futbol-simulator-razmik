@@ -42,7 +42,7 @@ function Goal({ side }: { side: 1 | -1 }) {
 
 function Boards() {
   const tex = useMemo(() => {
-    const t = boardTexture('★ FÚTBOL HABLA ★ RAZMIK #7 ★ ¡VAMOS! ★', '#0b1d3a', '#ff7a00');
+    const t = boardTexture('★ FÚTBOL HABLA ★ RAZ #7 ★ ¡VAMOS! ★', '#0b1d3a', '#ff7a00');
     t.repeat.set(4, 1);
     return t;
   }, []);

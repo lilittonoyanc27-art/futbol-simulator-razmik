@@ -180,7 +180,7 @@ function Players({ engine, kit, labels }: { engine: Engine; kit: Kit; labels?: (
             socks: kit.socks,
             numberColor: kit.number,
             number: p.number,
-            name: p.human ? 'RAZMIK' : p.name,
+            name: p.human ? 'RAZ' : p.name,
             hair: p.human ? '#1a0f08' : ['#5a3a1a', '#d9b56a', '#2b1a10'][p.id % 3],
             skin: p.human ? '#e3b18c' : ['#c68c5f', '#f0c8a0', '#8d5a3b'][p.id % 3],
           };

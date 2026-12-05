@@ -28,7 +28,7 @@ function Hero({ autoRotate = true }: { autoRotate?: boolean }) {
   return (
     <>
       <PlayerModel
-        look={{ shirt: kit.shirt, shorts: kit.shorts, socks: kit.socks, numberColor: kit.number, number: 7, name: 'RAZMIK', hair: '#1a0f08', skin: '#e3b18c', scale: 1.15 }}
+        look={{ shirt: kit.shirt, shorts: kit.shorts, socks: kit.socks, numberColor: kit.number, number: 7, name: 'RAZ', hair: '#1a0f08', skin: '#e3b18c', scale: 1.15 }}
         pose={() => {
           const t = (performance.now() - t0.current) / 1000;
           const bt = (t * 1.6) % 1;
@@ -78,7 +78,7 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
       <div className="start-content">
         <h1 className="logo">
           <Es t={UI.title} />
-          <span className="logo-sub">RAZMIK #7</span>
+          <span className="logo-sub">RAZ #7</span>
         </h1>
         <HeroCanvas height={Math.min(420, window.innerHeight * 0.48)} />
         <Es t={UI.subtitle} as="p" className="tagline" />

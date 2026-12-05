@@ -27,7 +27,7 @@ export const SCENES: Scene[] = [
     grammar: p('Presente: estoy, tengo, juego', 'Ներկա ժամանակ․ estoy, tengo, juego'),
     npcs: [COACH],
     nodes: [
-      { npc: p('¡Hola, Razmik! ¿Cómo estás hoy?', 'Բարև, Ռազմի՛կ։ Ինչպե՞ս ես այսօր։') },
+      { npc: p('¡Hola, Raz! ¿Cómo estás hoy?', 'Բարև, Ռազմի՛կ։ Ինչպե՞ս ես այսօր։') },
       { choose: [
         { t: p('¡Hola, entrenador! Estoy muy bien, gracias.', 'Բարև, մարզի՛չ։ Շատ լավ եմ, շնորհակալություն։'), ok: true },
         { t: p('Tengo doce años.', 'Ես տասներկու տարեկան եմ։'), ok: false, why: p('Te pregunto cómo estás, no cuántos años tienes.', 'Ես հարցնում եմ՝ ինչպես ես, ոչ թե քանի տարեկան ես։') },
@@ -64,7 +64,7 @@ export const SCENES: Scene[] = [
     grammar: p('Tener / necesitar + objeto', 'Tener / necesitar + առարկա'),
     npcs: [LUCAS, MATEO],
     nodes: [
-      { npc: p('¡Eh, Razmik! ¿Dónde están tus botas?', 'Է՜յ, Ռազմի՛կ։ Որտե՞ղ են քո խաղակոշիկները։'), who: 0 },
+      { npc: p('¡Eh, Raz! ¿Dónde están tus botas?', 'Է՜յ, Ռազմի՛կ։ Որտե՞ղ են քո խաղակոշիկները։'), who: 0 },
       { choose: [
         { t: p('Están en mi mochila.', 'Իմ ուսապարկում են։'), ok: true },
         { t: p('Son las cinco de la tarde.', 'Երեկոյան ժամը հինգն է։'), ok: false, why: p('Te preguntan dónde están tus botas, no la hora.', 'Քեզ հարցնում են՝ որտեղ են խաղակոշիկներդ, ոչ թե ժամը։') },
@@ -101,14 +101,14 @@ export const SCENES: Scene[] = [
     npcs: [COACH, MATEO],
     nodes: [
       { npc: p('¡Hemos ganado tres a uno! ¡Qué partido, chicos!', 'Մենք հաղթեցինք երեքը մեկ հաշվով։ Ինչ խաղ էր, տղանե՛ր։'), who: 0 },
-      { npc: p('Razmik, has marcado un golazo. ¿Cómo te sientes?', 'Ռազմի՛կ, դու հիասքանչ գոլ խփեցիր։ Ինչպե՞ս ես քեզ զգում։'), who: 0 },
+      { npc: p('Raz, has marcado un golazo. ¿Cómo te sientes?', 'Ռազմի՛կ, դու հիասքանչ գոլ խփեցիր։ Ինչպե՞ս ես քեզ զգում։'), who: 0 },
       { choose: [
         { t: p('¡Me siento muy feliz! Ha sido un día increíble.', 'Ինձ շատ երջանիկ եմ զգում։ Անհավանական օր էր։'), ok: true },
         { t: p('Me siento triste porque hemos perdido.', 'Տխուր եմ, որովհետև պարտվել ենք։'), ok: false, why: p('¡Pero si hemos ganado!', 'Բայց մենք հաղթել ենք։') },
         { t: p('He comido una manzana.', 'Ես խնձոր եմ կերել։'), ok: false, why: huh },
       ] },
       { npc: p('Mateo, tú también has jugado muy bien. Has dado dos pases de gol.', 'Մատեո, դու էլ շատ լավ ես խաղացել։ Երկու գոլային փոխանցում ես տվել։'), who: 0 },
-      { npc: p('¡Gracias, entrenador! Razmik, ¿has visto mi pase en el primer gol?', 'Շնորհակալություն, մարզի՛չ։ Ռազմի՛կ, տեսե՞լ ես իմ փոխանցումը առաջին գոլի ժամանակ։'), who: 1 },
+      { npc: p('¡Gracias, entrenador! Raz, ¿has visto mi pase en el primer gol?', 'Շնորհակալություն, մարզի՛չ։ Ռազմի՛կ, տեսե՞լ ես իմ փոխանցումը առաջին գոլի ժամանակ։'), who: 1 },
       { choose: [
         { t: p('¡Sí! Ha sido un pase perfecto. ¡Gracias, Mateo!', 'Այո։ Կատարյալ փոխանցում էր։ Շնորհակալություն, Մատեո։'), ok: true },
         { t: p('No, he estado en casa.', 'Ոչ, ես տանն եմ եղել։'), ok: false, why: p('Has jugado el partido, ¡claro que lo has visto!', 'Դու խաղացել ես, իհարկե տեսել ես։') },
@@ -139,13 +139,13 @@ export const SCENES: Scene[] = [
         { t: p('Sí, fue tu culpa. Eres muy malo.', 'Այո, քո մեղքն էր։ Դու շատ վատն ես։'), ok: false, why: p('Así no se habla a un compañero. Un capitán ayuda.', 'Թիմակցի հետ այդպես չեն խոսում։ Ավագն օգնում է։') },
         { t: p('Mañana es domingo.', 'Վաղը կիրակի է։'), ok: false, why: huh },
       ] },
-      { npc: p('Razmik tiene razón. ¿Qué podemos aprender de esta derrota?', 'Ռազմիկը ճիշտ է։ Ի՞նչ կարող ենք սովորել այս պարտությունից։'), who: 0 },
+      { npc: p('Raz tiene razón. ¿Qué podemos aprender de esta derrota?', 'Ռազը ճիշտ է։ Ի՞նչ կարող ենք սովորել այս պարտությունից։'), who: 0 },
       { choose: [
         { t: p('Podemos aprender a defender mejor y a pasar más el balón.', 'Կարող ենք սովորել ավելի լավ պաշտպանվել և ավելի շատ փոխանցել գնդակը։'), ok: true },
         { t: p('Podemos aprender a cocinar.', 'Կարող ենք սովորել ճաշ պատրաստել։'), ok: false, why: huh },
         { t: p('No podemos aprender nada nunca.', 'Երբեք ոչինչ չենք կարող սովորել։'), ok: false, why: p('¡Siempre se puede aprender algo!', 'Միշտ կարելի է ինչ-որ բան սովորել։') },
       ] },
-      { npc: p('Gracias, Razmik. ¿Practicamos penaltis juntos mañana?', 'Շնորհակալություն, Ռազմի՛կ։ Վաղը միասին տասնմեկ մետրանոցներ կպարապե՞նք։'), who: 1 },
+      { npc: p('Gracias, Raz. ¿Practicamos penaltis juntos mañana?', 'Շնորհակալություն, Ռազմի՛կ։ Վաղը միասին տասնմեկ մետրանոցներ կպարապե՞նք։'), who: 1 },
       { choose: [
         { t: p('¡Claro! Quedamos a las cinco en el campo.', 'Իհարկե։ Ժամը հինգին հանդիպենք դաշտում։'), ok: true },
         { t: p('No, nunca juego al fútbol.', 'Ոչ, ես երբեք ֆուտբոլ չեմ խաղում։'), ok: false, why: huh },
@@ -165,11 +165,11 @@ export const SCENES: Scene[] = [
     nodes: [
       { npc: p('Hola… Soy nuevo en el equipo. Me llamo Óscar.', 'Բարև… Ես նոր եմ թիմում։ Իմ անունը Օսկար է։') },
       { choose: [
-        { t: p('¡Hola, Óscar! Me llamo Razmik. Soy el capitán.', 'Բարև, Օսկա՛ր։ Իմ անունը Ռազմիկ է։ Ես ավագն եմ։'), ok: true },
+        { t: p('¡Hola, Óscar! Me llamo Raz. Soy el capitán.', 'Բարև, Օսկա՛ր։ Իմ անունը Ռազ է։ Ես ավագն եմ։'), ok: true },
         { t: p('Adiós, Óscar.', 'Ցտեսություն, Օսկար։'), ok: false, why: p('¡Acaba de llegar! Primero hay que saludar y presentarse.', 'Նա նոր է եկել։ Սկզբում պետք է բարևել և ներկայանալ։') },
         { t: p('Me llamo balón.', 'Իմ անունը գնդակ է։'), ok: false, why: huh },
       ] },
-      { npc: p('¡Encantado! ¿De dónde eres, Razmik?', 'Շատ հաճելի է։ Որտեղի՞ց ես, Ռազմի՛կ։') },
+      { npc: p('¡Encantado! ¿De dónde eres, Raz?', 'Շատ հաճելի է։ Որտեղի՞ց ես, Ռազմի՛կ։') },
       { choose: [
         { t: p('Soy de Armenia. ¿Y tú?', 'Ես Հայաստանից եմ։ Իսկ դու՞։'), ok: true },
         { t: p('Soy de color naranja.', 'Ես նարնջագույն եմ։'), ok: false, why: huh },
@@ -240,7 +240,7 @@ export const SCENES: Scene[] = [
     grammar: p('Indefinido e imperfecto: marqué, estaba, había', 'Indefinido և imperfecto․ marqué, estaba, había'),
     npcs: [JOURNALIST],
     nodes: [
-      { npc: p('Buenas tardes, Razmik. Soy Laura, de Radio Deporte. ¿Puedo hacerte unas preguntas?', 'Բարի օր, Ռազմի՛կ։ Ես Լաուրան եմ, «Ռադիո Սպորտից»։ Կարո՞ղ եմ քեզ մի քանի հարց տալ։') },
+      { npc: p('Buenas tardes, Raz. Soy Laura, de Radio Deporte. ¿Puedo hacerte unas preguntas?', 'Բարի օր, Ռազմի՛կ։ Ես Լաուրան եմ, «Ռադիո Սպորտից»։ Կարո՞ղ եմ քեզ մի քանի հարց տալ։') },
       { choose: [
         { t: p('Buenas tardes. Sí, claro.', 'Բարի օր։ Այո, իհարկե։'), ok: true },
         { t: p('No sé nadar.', 'Ես լողալ չգիտեմ։'), ok: false, why: huh },
@@ -264,7 +264,7 @@ export const SCENES: Scene[] = [
         { t: p('Mi ídolo es mañana.', 'Իմ կուռքը վաղն է։'), ok: false, why: huh },
         { t: p('Cuando era pequeño, tenía un balón.', 'Երբ փոքր էի, գնդակ ունեի։'), ok: false, why: p('Está bien dicho, pero no responde a la pregunta.', 'Լավ է ասված, բայց հարցին չի պատասխանում։') },
       ] },
-      { npc: p('Muchas gracias, Razmik. ¿Quieres decir algo a los aficionados?', 'Շատ շնորհակալություն, Ռազմի՛կ։ Ուզո՞ւմ ես մի բան ասել երկրպագուներին։') },
+      { npc: p('Muchas gracias, Raz. ¿Quieres decir algo a los aficionados?', 'Շատ շնորհակալություն, Ռազմի՛կ։ Ուզո՞ւմ ես մի բան ասել երկրպագուներին։') },
       { choose: [
         { t: p('¡Gracias por venir! Con vuestro apoyo somos más fuertes.', 'Շնորհակալություն գալու համար։ Ձեր աջակցությամբ մենք ավելի ուժեղ ենք։'), ok: true },
         { t: p('No, gracias. Adiós.', 'Ոչ, շնորհակալություն։ Ցտեսություն։'), ok: false, why: p('Los aficionados esperan unas palabras de su capitán.', 'Երկրպագուները իրենց ավագից մի քանի խոսք են սպասում։') },
@@ -281,7 +281,7 @@ export const SCENES: Scene[] = [
     grammar: p('Rutinas: siempre, a veces, nunca + presente', 'Սովորույթներ․ siempre, a veces, nunca + ներկա'),
     npcs: [COACH],
     nodes: [
-      { npc: p('Razmik, quiero hablar contigo sobre los entrenamientos. ¿Cuántos días entrenas a la semana?', 'Ռազմի՛կ, ուզում եմ քեզ հետ խոսել մարզումների մասին։ Շաբաթը քանի՞ օր ես մարզվում։') },
+      { npc: p('Raz, quiero hablar contigo sobre los entrenamientos. ¿Cuántos días entrenas a la semana?', 'Ռազմի՛կ, ուզում եմ քեզ հետ խոսել մարզումների մասին։ Շաբաթը քանի՞ օր ես մարզվում։') },
       { choose: [
         { t: p('Entreno tres días a la semana: lunes, miércoles y viernes.', 'Մարզվում եմ շաբաթը երեք օր՝ երկուշաբթի, չորեքշաբթի և ուրբաթ։'), ok: true },
         { t: p('Entreno a las siete de la mañana con pan.', 'Մարզվում եմ առավոտյան յոթին՝ հացով։'), ok: false, why: huh },
@@ -341,7 +341,7 @@ export const SCENES: Scene[] = [
         { t: p('Corre por el autobús.', 'Վազի՛ր ավտոբուսի մեջ։'), ok: false, why: p('¡Eso es peligroso!', 'Դա վտանգավոր է։') },
         { t: p('Come tres bocadillos.', 'Կե՛ր երեք բուտերբրոդ։'), ok: false, why: huh },
       ] },
-      { npc: p('Gracias, Razmik. Eres un buen capitán. ¡Mañana marcaremos muchos goles!', 'Շնորհակալություն, Ռազմի՛կ։ Դու լավ ավագ ես։ Վաղը շատ գոլեր կխփենք։'), who: 1 },
+      { npc: p('Gracias, Raz. Eres un buen capitán. ¡Mañana marcaremos muchos goles!', 'Շնորհակալություն, Ռազմի՛կ։ Դու լավ ավագ ես։ Վաղը շատ գոլեր կխփենք։'), who: 1 },
     ],
   },
   {

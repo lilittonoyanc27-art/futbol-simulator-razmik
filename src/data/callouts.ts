@@ -11,9 +11,9 @@ export const CALL = {
   defend: p('¡Defiende! ¡Vuelve atrás!', 'Պաշտպանվի՛ր։ Վերադարձի՛ր ետ։'),
   dontLose: p('¡No pierdas el balón!', 'Գնդակը մի՛ կորցրու։'),
   golazo: p('¡Qué golazo!', 'Ինչ հիասքանչ գոլ է։'),
-  goal: p('¡Gooool de Razmik!', 'Գո՜լ Ռազմիկից։'),
+  goal: p('¡Gooool de Raz!', 'Գո՜լ Ռազից։'),
   teamGoal: p('¡Gol! ¡Vamos, equipo!', 'Գոլ։ Առա՛ջ, թիմ։'),
-  shoot: p('¡Dispara, Razmik!', 'Հարվածի՛ր, Ռազմի՛կ։'),
+  shoot: p('¡Dispara, Raz!', 'Հարվածի՛ր, Ռազմի՛կ։'),
   pressure: p('¡Presiona! ¡Quítale el balón!', 'Ճնշի՛ր։ Խլի՛ր գնդակը։'),
   goodPass: p('¡Buen pase!', 'Լավ փոխանցում է։'),
   thanks: p('¡Gracias, capitán!', 'Շնորհակալություն, ավա՛գ։'),
@@ -28,13 +28,13 @@ export const CALL = {
   lastMinutes: p('¡Últimos minutos! ¡Con todo!', 'Վերջին րոպեներն են։ Ամբողջ ուժով։'),
   passTo: (n: number, name: string) =>
     p(`¡Pásale el balón al número ${NUM_ES[n] || n}!`, `Գնդակը փոխանցի՛ր ${NUM_HY[n] || n} համարին (${name})։`),
-  goRight: p('¡Razmik, sube por la banda derecha!', 'Ռազմի՛կ, բարձրացի՛ր աջ եզրով։'),
-  goLeft: p('¡Razmik, ve por la banda izquierda!', 'Ռազմի՛կ, գնա՛ ձախ եզրով։'),
+  goRight: p('¡Raz, sube por la banda derecha!', 'Ռազմի՛կ, բարձրացի՛ր աջ եզրով։'),
+  goLeft: p('¡Raz, ve por la banda izquierda!', 'Ռազմի՛կ, գնա՛ ձախ եզրով։'),
   win: p('¡Hemos ganado! ¡Sois increíbles!', 'Մենք հաղթեցինք։ Դուք անհավանական եք։'),
   lose: p('Hoy hemos perdido, pero vamos a mejorar.', 'Այսօր պարտվեցինք, բայց լավանալու ենք։'),
   draw: p('Un empate. ¡La próxima vez ganaremos!', 'Ոչ-ոքի։ Հաջորդ անգամ կհաղթենք։'),
   foul: p('¡Falta! ¡Árbitro, eso es falta!', 'Խախտում։ Մրցավա՛ր, դա խախտում է։'),
-  penaltyCall: p('¡Penalti! Razmik, tú lo tiras.', 'Տասնմեկ մետրանոց։ Ռազմի՛կ, դու ես խփելու։'),
+  penaltyCall: p('¡Penalti! Raz, tú lo tiras.', 'Տասնմեկ մետրանոց։ Ռազմի՛կ, դու ես խփելու։'),
   freeKickCall: p('Tiro libre. ¡Apunta bien, capitán!', 'Տուգանային հարված։ Լա՛վ նշան բռնիր, ավա՛գ։'),
 };
 

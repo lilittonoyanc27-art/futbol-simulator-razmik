@@ -25,7 +25,7 @@ export function PlayerBadge() {
     <div className="badge">
       <div className="badge-num">7</div>
       <div className="badge-info">
-        <b>RAZMIK</b> · <Es t={titleFor(lvl)} />
+        <b>RAZ</b> · <Es t={titleFor(lvl)} />
         <div className="bar small">
           <div style={{ width: `${((xp - a) / (b - a)) * 100}%` }} />
         </div>

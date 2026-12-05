@@ -30,7 +30,7 @@ export const LISTEN_ITEMS: { icon: string; say: Phrase }[] = [
 
 export const ORDER_SENTENCES: Phrase[] = [
   p('Pasa el balón a Lucas', 'Գնդակը փոխանցի՛ր Լուկասին'),
-  p('Razmik corre muy rápido', 'Ռազմիկը շատ արագ է վազում'),
+  p('Raz corre muy rápido', 'Ռազը շատ արագ է վազում'),
   p('El portero para el balón', 'Դարպասապահը բռնում է գնդակը'),
   p('Hoy vamos a ganar el partido', 'Այսօր հաղթելու ենք խաղում'),
   p('Tienes que disparar a la portería', 'Պետք է հարվածես դարպասին'),
@@ -48,7 +48,7 @@ export const QUICK: { q: Phrase; a: boolean }[] = [
   { q: p('La tarjeta roja significa que el jugador sale del partido.', 'Կարմիր քարտը նշանակում է, որ խաղացողը դուրս է գալիս խաղից։'), a: true },
   { q: p('El árbitro marca los goles.', 'Մրցավարը գոլեր է խփում։'), a: false },
   { q: p('Un penalti se tira desde el punto de penalti.', 'Տասնմեկ մետրանոցը խփում են տասնմեկ մետրանոցի կետից։'), a: true },
-  { q: p('Razmik lleva el número diez.', 'Ռազմիկը կրում է տասը համարը։'), a: false },
+  { q: p('Raz lleva el número diez.', 'Ռազը կրում է տասը համարը։'), a: false },
   { q: p('Los delanteros intentan marcar goles.', 'Հարձակվողները փորձում են գոլեր խփել։'), a: true },
   { q: p('El balón de fútbol es cuadrado.', 'Ֆուտբոլի գնդակը քառակուսի է։'), a: false },
   { q: p('Antes de jugar es bueno calentar.', 'Խաղալուց առաջ լավ է տաքանալ։'), a: true },
@@ -60,7 +60,7 @@ export const QUICK: { q: Phrase; a: boolean }[] = [
 
 export const DIALOG: { q: Phrase; options: Phrase[]; answer: number }[] = [
   { q: p('¿Estás listo para jugar?', 'Պատրա՞ստ ես խաղալու։'), options: [p('¡Sí, estoy listo!', 'Այո, պատրաստ եմ։'), p('Es azul.', 'Կապույտ է։'), p('Tengo hambre de libros.', 'Գրքերի քաղց ունեմ։')], answer: 0 },
-  { q: p('¿Dónde está el balón?', 'Որտե՞ղ է գնդակը։'), options: [p('Son las tres.', 'Ժամը երեքն է։'), p('Está en el córner.', 'Անկյունում է։'), p('Me llamo Razmik.', 'Իմ անունը Ռազմիկ է։')], answer: 1 },
+  { q: p('¿Dónde está el balón?', 'Որտե՞ղ է գնդակը։'), options: [p('Son las tres.', 'Ժամը երեքն է։'), p('Está en el córner.', 'Անկյունում է։'), p('Me llamo Raz.', 'Իմ անունը Ռազ է։')], answer: 1 },
   { q: p('¿Quién ha marcado el gol?', 'Ո՞վ է խփել գոլը։'), options: [p('Lo ha marcado Lucas.', 'Լուկասն է խփել։'), p('Mañana, por la tarde.', 'Վաղը, կեսօրից հետո։'), p('En el autobús.', 'Ավտոբուսում։')], answer: 0 },
   { q: p('¿Cuántos goles habéis marcado?', 'Քանի՞ գոլ եք խփել։'), options: [p('Hemos marcado cuatro.', 'Չորս ենք խփել։'), p('Me gusta el verde.', 'Կանաչն եմ սիրում։'), p('Estoy en casa.', 'Տանն եմ։')], answer: 0 },
   { q: p('¿Por qué estás triste?', 'Ինչո՞ւ ես տխուր։'), options: [p('Porque hemos perdido.', 'Որովհետև պարտվել ենք։'), p('Porque soy alto.', 'Որովհետև բարձրահասակ եմ։'), p('Porque es lunes y me gusta.', 'Որովհետև երկուշաբթի է, և ինձ դուր է գալիս։')], answer: 0 },

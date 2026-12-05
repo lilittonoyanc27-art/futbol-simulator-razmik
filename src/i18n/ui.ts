@@ -4,9 +4,9 @@ export const p = (es: string, hy: string): Phrase => ({ es, hy });
 // Todos los textos de la interfaz: español + traducción armenia (solo al hacer clic).
 export const UI = {
   title: p('FÚTBOL HABLA', 'ՖՈՒՏԲՈԼԸ ԽՈՍՈՒՄ Է'),
-  subtitle: p('Juega al fútbol y aprende español con Razmik', 'Խաղա՛ ֆուտբոլ և սովորի՛ր իսպաներեն Ռազմիկի հետ'),
+  subtitle: p('Juega al fútbol y aprende español con Raz', 'Խաղա՛ ֆուտբոլ և սովորի՛ր իսպաներեն Ռազի հետ'),
   start: p('¡EMPEZAR A JUGAR!', 'ՍԿՍԵ՛ՆՔ ԽԱՂԱԼ։'),
-  hello: p('¡Hola! Soy Razmik, el número siete. ¿Estás listo para jugar?', 'Բարև՛։ Ես Ռազմիկն եմ, յոթ համարը։ Պատրա՞ստ ես խաղալու։'),
+  hello: p('¡Hola! Soy Raz, el número siete. ¿Estás listo para jugar?', 'Բարև՛։ Ես Ռազն եմ, յոթ համարը։ Պատրա՞ստ ես խաղալու։'),
   tipTranslate: p('Toca cualquier frase para ver la traducción', 'Հպի՛ր ցանկացած արտահայտության՝ թարգմանությունը տեսնելու համար'),
   menu: p('Menú principal', 'Գլխավոր ընտրացանկ'),
   training: p('Entrenamiento', 'Մարզում'),
@@ -43,7 +43,7 @@ export const UI = {
   camera: p('Cámara', 'Տեսախցիկ'),
   goal: p('¡GOOOL!', 'ԳՈ՜ԼԼ։'),
   time: p('Tiempo', 'Ժամանակ'),
-  home: p('Razmik FC', 'Ռազմիկ ՖԱ'),
+  home: p('Raz FC', 'Ռազ ՖԱ'),
   away: p('Rivales', 'Մրցակիցներ'),
   resetProgress: p('Reiniciar progreso', 'Զրոյացնել առաջընթացը'),
   sure: p('¿Estás seguro? Vas a perder todo tu progreso.', 'Համոզվա՞ծ ես։ Դու կկորցնես ամբողջ առաջընթացը։'),

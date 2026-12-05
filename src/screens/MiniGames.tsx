@@ -85,7 +85,7 @@ function Memory({ onExit }: { onExit: () => void }) {
   const cefr = useGame((s) => s.cefr);
   const [seed, setSeed] = useState(0);
   const words = useMemo(() => shuffle(pictureWords().filter((w) => (cefr === 'A1' ? w.cefr === 'A1' : true))).slice(0, 6), [seed]);
-  const cards = useMemo(() => shuffle(words.flatMap((w) => [{ k: w.id + 'e', id: w.id, face: w.emoji, word: false }, { k: w.id + 'w', id: w.id, face: w.es, word: true }])), [words]);
+  const cards = useMemo(() => shuffle(words.flatMap((w) => [{ k: w.id + 'e', id: w.id, face: w.emoji, hy: '', word: false }, { k: w.id + 'w', id: w.id, face: w.es, hy: w.hy, word: true }])), [words]);
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<string[]>([]);
   const [moves, setMoves] = useState(0);
@@ -124,7 +124,7 @@ function Memory({ onExit }: { onExit: () => void }) {
             const shown = open.includes(i) || found.includes(c.id);
             return (
               <button key={c.k} className={`mcard ${shown ? 'shown' : ''} ${found.includes(c.id) ? 'found' : ''}`} onClick={() => flip(i)}>
-                {shown ? <span className={c.word ? 'mword' : 'memoji'}>{c.face}</span> : '⚽'}
+                {shown ? (c.word ? <Es t={{ es: c.face, hy: c.hy }} className="mword" /> : <span className="memoji">{c.face}</span>) : '⚽'}
               </button>
             );
           })}

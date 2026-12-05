@@ -166,7 +166,7 @@ function ConvCanvas({ scene, speaking }: { scene: Scene; speaking: () => number 
       <directionalLight position={[3, 6, 5]} intensity={2.2} castShadow />
       <Place3D place={scene.place} />
       <PlayerModel
-        look={{ shirt: kit.shirt, shorts: kit.shorts, socks: kit.socks, numberColor: kit.number, number: 7, name: 'RAZMIK', hair: '#1a0f08', skin: '#e3b18c' }}
+        look={{ shirt: kit.shirt, shorts: kit.shorts, socks: kit.socks, numberColor: kit.number, number: 7, name: 'RAZ', hair: '#1a0f08', skin: '#e3b18c' }}
         pose={() => ({ x: -1.3, y: 0, z: 0.6, yaw: 0.9, speed: 0, kick: 0, tackle: 0, dive: 0, diveDir: 0, celebrate: 0, talking: speaking() === -1 })}
       />
       {scene.npcs.map((npc, i) => (
@@ -226,7 +226,7 @@ export function ConversationPlayer({ scene, onExit, onComplete }: { scene: Scene
       ding(true);
       g.learnPhrase(o.t.es, 2);
       g.addXP(8);
-      setHistory((h) => [...h, { who: 'Razmik', t: o.t }]);
+      setHistory((h) => [...h, { who: 'Raz', t: o.t }]);
       talk(-1, o.t.es);
       setFeedback({ ok: true });
       setTimeout(() => {
@@ -296,7 +296,7 @@ export function ConversationPlayer({ scene, onExit, onComplete }: { scene: Scene
         </div>
         <div className="history">
           {history.slice(-4, -1).map((h, k) => (
-            <div key={k} className={`hist ${h.who === 'Razmik' ? 'me' : ''}`}>
+            <div key={k} className={`hist ${h.who === 'Raz' ? 'me' : ''}`}>
               <b>{h.who}:</b> <Es t={h.t} />
             </div>
           ))}

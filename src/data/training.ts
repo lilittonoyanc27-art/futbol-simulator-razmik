@@ -34,7 +34,7 @@ export const PRAISE: Phrase[] = [
   p('¡Buen trabajo!', 'Ապրե՛ս։'),
   p('¡Perfecto!', 'Կատարյալ է։'),
   p('¡Así se hace!', 'Ահա այսպես են անում։'),
-  p('¡Fenomenal, Razmik!', 'Ֆենոմենալ է, Ռազմի՛կ։'),
+  p('¡Fenomenal, Raz!', 'Ֆենոմենալ է, Ռազմի՛կ։'),
   p('¡Eres un crack!', 'Դու իսկական աստղ ես։'),
 ];
 
@@ -45,11 +45,11 @@ export const WRONG = {
   inside: p('Tienes que disparar desde fuera del área.', 'Պետք է հարվածես տուգանային հրապարակից դուրս։'),
 };
 
-export const COACH_INTRO: Phrase = p('¡Hola, Razmik! Hoy vamos a entrenar. Escucha bien mis órdenes.', 'Բարև, Ռազմի՛կ։ Այսօր մարզվելու ենք։ Լավ լսի՛ր իմ հրահանգները։');
+export const COACH_INTRO: Phrase = p('¡Hola, Raz! Hoy vamos a entrenar. Escucha bien mis órdenes.', 'Բարև, Ռազմի՛կ։ Այսօր մարզվելու ենք։ Լավ լսի՛ր իմ հրահանգները։');
 
 export const TRAINING: Record<Cefr, Task[]> = {
   A1: [
-    { say: p('¡Razmik, corre hacia el balón!', 'Ռազմի՛կ, վազի՛ր դեպի գնդակը։'), steps: [{ k: 'touch' }] },
+    { say: p('¡Raz, corre hacia el balón!', 'Ռազմի՛կ, վազի՛ր դեպի գնդակը։'), steps: [{ k: 'touch' }] },
     { say: p('¡Pasa el balón a Lucas!', 'Փոխանցի՛ր գնդակը Լուկասին։'), steps: [{ k: 'pass', to: 9 }] },
     { say: p('¡Muy bien! Ahora dispara a la portería.', 'Շատ լավ է։ Հիմա հարվածի՛ր դարպասին։'), steps: [{ k: 'shoot' }] },
     { say: p('¡Salta!', 'Ցատկի՛ր։'), steps: [{ k: 'jump' }] },

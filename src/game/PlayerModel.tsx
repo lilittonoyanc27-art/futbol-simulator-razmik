@@ -48,6 +48,7 @@ const geo = {
   hair: new THREE.SphereGeometry(0.168, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
   neck: new THREE.CylinderGeometry(0.06, 0.07, 0.1, 8),
   eye: new THREE.SphereGeometry(0.022, 6, 6),
+  mouth: new THREE.BoxGeometry(0.07, 0.014, 0.01),
   plane: new THREE.PlaneGeometry(0.34, 0.34),
   ring: new THREE.RingGeometry(0.5, 0.65, 32),
   shadow: new THREE.CircleGeometry(0.42, 16),
@@ -55,6 +56,7 @@ const geo = {
 
 const shadowMat = new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.28, depthWrite: false });
 const eyeMat = new THREE.MeshBasicMaterial({ color: '#1a1a1a' });
+const mouthMat = new THREE.MeshBasicMaterial({ color: '#8a3b2a' });
 
 export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
   const root = useRef<THREE.Group>(null);
@@ -82,7 +84,7 @@ export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
       boot: m(look.coach ? '#222' : '#111', 0.4),
       glove: m('#f5f5f5'),
       num: new THREE.MeshBasicMaterial({ map: numberTexture(look.number ?? 0, look.numberColor, look.name), transparent: true }),
-      numFront: new THREE.MeshBasicMaterial({ map: numberTexture(look.number ?? 0, look.numberColor), transparent: true }),
+      numFront: new THREE.MeshBasicMaterial({ map: numberTexture(look.number ?? 0, look.numberColor, look.name), transparent: true }),
       ring: new THREE.MeshBasicMaterial({ color: '#ff7a00', transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }),
       label: new THREE.SpriteMaterial({ depthTest: false, transparent: true }),
     };
@@ -208,7 +210,7 @@ export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
         {look.number !== undefined && (
           <>
             <mesh geometry={geo.plane} material={mats.num} position={[0, 1.34, -0.135]} rotation-y={Math.PI} />
-            <mesh geometry={geo.plane} material={mats.numFront} position={[0.11, 1.44, 0.135]} scale={0.38} />
+            <mesh geometry={geo.plane} material={mats.numFront} position={[0, 1.34, 0.135]} scale={0.9} />
           </>
         )}
         {/* Brazos */}
@@ -228,6 +230,7 @@ export function PlayerModel({ look, pose }: { look: Look; pose: () => Pose }) {
           <mesh geometry={geo.hair} material={mats.hair} position-y={0.02} rotation-x={-0.25} />
           <mesh geometry={geo.eye} material={eyeMat} position={[-0.055, 0.02, 0.145]} />
           <mesh geometry={geo.eye} material={eyeMat} position={[0.055, 0.02, 0.145]} />
+          <mesh geometry={geo.mouth} material={mouthMat} position={[0, -0.065, 0.148]} rotation-x={-0.35} />
         </group>
       </group>
     </group>

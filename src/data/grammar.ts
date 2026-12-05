@@ -19,7 +19,7 @@ export const GRAMMAR: GrammarTopic[] = [
     name: p('Presente', 'Ներկա ժամանակ'),
     explain: p('Usamos el presente para hablar de lo que hacemos ahora o siempre.', 'Ներկան օգտագործում ենք խոսելու համար այն մասին, ինչ անում ենք հիմա կամ միշտ։'),
     forms: [p('yo juego', 'ես խաղում եմ'), p('tú juegas', 'դու խաղում ես'), p('él juega', 'նա խաղում է'), p('nosotros jugamos', 'մենք խաղում ենք'), p('ellos juegan', 'նրանք խաղում են')],
-    examples: [p('Razmik juega en el centro del campo.', 'Ռազմիկը խաղում է դաշտի կենտրոնում։'), p('Nosotros entrenamos los lunes.', 'Մենք մարզվում ենք երկուշաբթի օրերին։')],
+    examples: [p('Raz juega en el centro del campo.', 'Ռազը խաղում է դաշտի կենտրոնում։'), p('Nosotros entrenamos los lunes.', 'Մենք մարզվում ենք երկուշաբթի օրերին։')],
     exercises: [
       { q: p('Yo ___ al fútbol todos los días.', 'Ես ամեն օր ֆուտբոլ եմ ___։'), options: ['juego', 'juegas', 'jugamos'], answer: 0 },
       { q: p('Lucas ___ muy rápido.', 'Լուկասը շատ արագ է ___։'), options: ['corro', 'corre', 'corren'], answer: 1 },
@@ -72,7 +72,7 @@ export const GRAMMAR: GrammarTopic[] = [
     examples: [p('Hoy vamos a entrenar.', 'Այսօր մարզվելու ենք։'), p('Voy a hablar con mis compañeros.', 'Խոսելու եմ թիմակիցներիս հետ։')],
     exercises: [
       { q: p('Mañana ___ a jugar la final. (nosotros)', 'Վաղը ___ եզրափակիչում խաղալու։ (մենք)'), options: ['vamos', 'voy', 'van'], answer: 0 },
-      { q: p('Razmik va a ___ el penalti.', 'Ռազմիկը ___ է տասնմեկ մետրանոցը։'), options: ['tirar', 'tira', 'tiró'], answer: 0 },
+      { q: p('Raz va a ___ el penalti.', 'Ռազը ___ է տասնմեկ մետրանոցը։'), options: ['tirar', 'tira', 'tiró'], answer: 0 },
     ],
   },
   {
@@ -81,7 +81,7 @@ export const GRAMMAR: GrammarTopic[] = [
     name: p('Pretérito perfecto', 'Անցյալ կատարյալ (haber + -ado/-ido)'),
     explain: p('Se usa para acciones terminadas en un tiempo que todavía no ha acabado: hoy, esta semana… Se forma con haber + participio.', 'Օգտագործվում է ավարտված գործողությունների համար այն ժամանակահատվածում, որը դեռ չի ավարտվել․ այսօր, այս շաբաթ… Կազմվում է haber + դերբայ։'),
     forms: [p('he marcado', 'գոլ եմ խփել'), p('has jugado', 'խաղացել ես'), p('ha parado', 'բռնել է'), p('hemos ganado', 'հաղթել ենք')],
-    examples: [p('¡Hemos ganado tres a uno!', 'Մենք հաղթել ենք երեքը մեկ հաշվով։'), p('Razmik, has marcado un golazo.', 'Ռազմի՛կ, դու հիասքանչ գոլ ես խփել։')],
+    examples: [p('¡Hemos ganado tres a uno!', 'Մենք հաղթել ենք երեքը մեկ հաշվով։'), p('Raz, has marcado un golazo.', 'Ռազմի՛կ, դու հիասքանչ գոլ ես խփել։')],
     exercises: [
       { q: p('Hoy nosotros ___ ganado.', 'Այսօր մենք ___ հաղթել։'), options: ['hemos', 'han', 'he'], answer: 0 },
       { q: p('El portero ha ___ el balón. (parar)', 'Դարպասապահը ___ է գնդակը։ (բռնել)'), options: ['parado', 'para', 'paró'], answer: 0 },
