@@ -116,8 +116,9 @@ type MicProps = {
   maxSeconds?: number;
   disabled?: boolean;
   small?: boolean;
+  save?: boolean; // false: no guardar en «Mis grabaciones» (p. ej., una sola letra)
 };
-export function MicButton({ game, topic, question, onDone, maxSeconds = 8, disabled, small }: MicProps) {
+export function MicButton({ game, topic, question, onDone, maxSeconds = 8, disabled, small, save = true }: MicProps) {
   const consent = useVoice((s) => s.consent);
   const [state, setState] = useState<'idle' | 'rec' | 'busy'>('idle');
   const [err, setErr] = useState<Phrase | null>(null);
@@ -154,7 +155,7 @@ export function MicButton({ game, topic, question, onDone, maxSeconds = 8, disab
       attempt: 1,
       level,
     };
-    await saveRecording(rec).catch(() => undefined);
+    if (save) await saveRecording(rec).catch(() => undefined);
     setState('idle');
     setLive('');
     if (!transcripts.length) setErr(res.recognitionError === 'unsupported' ? V.noRecognition : V.noSpeech);

@@ -141,3 +141,39 @@ export function stopCrowd() {
   }
   crowdSrc = null;
 }
+
+/** Sintonía corta del plató (arpegio alegre). */
+export function jingle() {
+  const c = ac();
+  if (!c || !sfxOn) return;
+  const t = c.currentTime;
+  [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = 'square';
+    o.frequency.value = f;
+    const s = t + i * 0.11;
+    g.gain.setValueAtTime(0.0001, s);
+    g.gain.exponentialRampToValueAtTime(0.07, s + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, s + (i === 6 ? 0.6 : 0.16));
+    o.connect(g).connect(c.destination);
+    o.start(s);
+    o.stop(s + 0.7);
+  });
+}
+
+/** «Tic» de la ruleta al pasar por cada casilla. */
+export function tick() {
+  const c = ac();
+  if (!c || !sfxOn) return;
+  const t = c.currentTime;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = 'square';
+  o.frequency.value = 1800;
+  g.gain.setValueAtTime(0.03, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+  o.connect(g).connect(c.destination);
+  o.start(t);
+  o.stop(t + 0.04);
+}

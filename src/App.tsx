@@ -18,6 +18,11 @@ import { GameId } from './data/minigames';
 import { usePop } from './components/Es';
 import { HablaHub, HablaSession, Mode, PlayScene } from './screens/Habla';
 import { ErrorsScreen, Recordings, TeacherScreen } from './screens/VoiceTools';
+import { ShowsHub } from './screens/Shows';
+import { AbcGame, AbcSetup } from './screens/Abecedario';
+import { RuletaGame, RuletaSetup } from './screens/Ruleta';
+import { AbcRound } from './data/abc';
+import { PlayMode } from './games/players';
 
 type Route =
   | { s: 'start' }
@@ -37,6 +42,11 @@ type Route =
   | { s: 'learn' }
   | { s: 'progress' }
   | { s: 'habla' }
+  | { s: 'shows' }
+  | { s: 'abcSetup' }
+  | { s: 'abc'; round: AbcRound; check: 'now' | 'end'; mode: PlayMode }
+  | { s: 'ruletaSetup' }
+  | { s: 'ruleta'; mode: PlayMode; level: Cefr }
   | { s: 'hablaSession'; scene: PlayScene; mode: Mode; count?: number; back: 'habla' | 'teacher' }
   | { s: 'recordings'; teacher?: boolean }
   | { s: 'errors' }
@@ -79,6 +89,7 @@ export default function App() {
     else if (s === 'learn') setR({ s: 'learn' });
     else if (s === 'progress') setR({ s: 'progress' });
     else if (s === 'habla') setR({ s: 'habla' });
+    else if (s === 'shows') setR({ s: 'shows' });
   };
 
   const stageDone = (m: Mission, i: number, ok: boolean) => {
@@ -183,6 +194,21 @@ export default function App() {
       break;
     case 'progress':
       body = <Progress onBack={menu} />;
+      break;
+    case 'shows':
+      body = <ShowsHub onBack={menu} go={(s) => setR({ s })} />;
+      break;
+    case 'abcSetup':
+      body = <AbcSetup onBack={() => setR({ s: 'shows' })} onStart={(round, check, mode) => setR({ s: 'abc', round, check, mode })} />;
+      break;
+    case 'abc':
+      body = <AbcGame key={r.round.id + r.mode + r.check} round={r.round} check={r.check} mode={r.mode} level={g.cefr} onExit={() => setR({ s: 'abcSetup' })} />;
+      break;
+    case 'ruletaSetup':
+      body = <RuletaSetup onBack={() => setR({ s: 'shows' })} onStart={(mode, level) => setR({ s: 'ruleta', mode, level })} />;
+      break;
+    case 'ruleta':
+      body = <RuletaGame key={r.mode + r.level} mode={r.mode} level={r.level} onExit={() => setR({ s: 'ruletaSetup' })} />;
       break;
     case 'habla':
       body = <HablaHub onBack={menu} onStart={(scene, mode) => setR({ s: 'hablaSession', scene, mode, back: 'habla' })} go={(s) => setR({ s })} />;
