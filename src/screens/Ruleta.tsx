@@ -584,7 +584,7 @@ export function RuletaGame({ mode, level, onExit }: { mode: PlayMode; level: Cef
           {word.split(' ').map((w, wi) => (
             <span key={wi} className="board-word">
               {[...w].map((ch, i) => (
-                <span key={i} className={`tile ${revealed.has(baseLetter(ch)) ? 'open' : ''}`}>
+                <span key={i} className={`btile ${revealed.has(baseLetter(ch)) ? 'open' : ''}`}>
                   {revealed.has(baseLetter(ch)) ? ch : ''}
                 </span>
               ))}

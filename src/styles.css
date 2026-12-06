@@ -2249,7 +2249,7 @@ button.chip {
   flex-wrap: wrap;
   justify-content: center;
 }
-.tile {
+.btile {
   width: clamp(26px, 6vw, 42px);
   height: clamp(36px, 8vw, 54px);
   border-radius: 6px;
@@ -2261,10 +2261,10 @@ button.chip {
   font-size: clamp(18px, 4vw, 28px);
   box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
 }
-.tile:not(.open) {
+.btile:not(.open) {
   background: linear-gradient(180deg, #0f9d58, #0b7a44);
 }
-.tile.open {
+.btile.open {
   animation: pop 0.35s;
 }
 .board-clue {
